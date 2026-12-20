@@ -127,9 +127,8 @@ function renderTasks(tasksToRender) {
 // Crear tarjeta de tarea
 function createTaskCard(task) {
   const card = document.createElement("div");
-  card.className = `task-card ${
-    task.completed === "1" || task.completed === 1 ? "completed" : ""
-  }`;
+  const isCompleted = isTaskCompleted(task);
+  card.className = `task-card ${isCompleted ? "completed" : ""}`;
   card.setAttribute("data-id", task.id);
 
   const priorityIcons = {
@@ -140,7 +139,7 @@ function createTaskCard(task) {
 
   const formattedDate = task.due_date ? formatDate(task.due_date) : null;
   const isOverdue =
-    task.due_date && !task.completed && new Date(task.due_date) < new Date();
+    task.due_date && !isCompleted && new Date(task.due_date) < new Date();
 
   card.innerHTML = `
         <div class="task-header">
@@ -151,6 +150,11 @@ function createTaskCard(task) {
                     ? `<p class="task-description">${escapeHtml(
                         task.description
                       )}</p>`
+                    : ""
+                }
+                ${
+                  isCompleted
+                    ? '<span class="task-status completed-status">✓ Completada</span>'
                     : ""
                 }
             </div>
@@ -175,7 +179,7 @@ function createTaskCard(task) {
         
         <div class="task-actions">
             ${
-              task.completed !== "1" && task.completed !== 1
+              !isCompleted
                 ? `
                 <button class="task-btn btn-complete" onclick="toggleTaskComplete(${task.id}, true)">
                     ✓ Completar
@@ -382,7 +386,10 @@ function filterTasks() {
   // Filtrar por estado
   if (statusFilter !== "all") {
     filteredTasks = filteredTasks.filter(
-      (task) => task.completed == statusFilter
+      (task) =>
+        statusFilter === "1"
+          ? isTaskCompleted(task)
+          : !isTaskCompleted(task)
     );
   }
 
@@ -409,16 +416,20 @@ function filterTasks() {
 // Actualizar estadísticas
 function updateStats() {
   const total = tasks.length;
-  const pending = tasks.filter(
-    (t) => t.completed !== "1" && t.completed !== 1
-  ).length;
-  const completed = tasks.filter(
-    (t) => t.completed === "1" || t.completed === 1
-  ).length;
+  const completed = tasks.filter(isTaskCompleted).length;
+  const pending = total - completed;
 
   totalTasksSpan.textContent = total;
   pendingTasksSpan.textContent = pending;
   completedTasksSpan.textContent = completed;
+}
+
+function isTaskCompleted(task) {
+  return (
+    task.completed === true ||
+    task.completed === 1 ||
+    task.completed === "1"
+  );
 }
 
 // Formatear fecha
