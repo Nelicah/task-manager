@@ -13,25 +13,38 @@ if (isset($_SESSION['usuario_id'])) {
 $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $database = new Database();
-    $db = $database->getConnection();
-    $usuario = new Usuario($db);
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
 
-    $usuario->email = $_POST['email'];
-    $usuario->password = $_POST['password'];
-
-    if (empty($usuario->email) || empty($usuario->password)) {
+    if (empty($email) || empty($password)) {
         $error = "Todos los campos son obligatorios";
     } else {
-        if ($usuario->login()) {
-            $_SESSION['usuario_id'] = $usuario->id;
-            $_SESSION['usuario_nombre'] = $usuario->nombre;
-            $_SESSION['usuario_email'] = $usuario->email;
+        try {
+            $database = new Database();
+            $db = $database->getConnection();
+            $usuario = new Usuario($db);
+            $usuario->email = $email;
+            $usuario->password = $password;
 
-            header("Location: index.php");
-            exit();
-        } else {
-            $error = "Email o contraseña incorrectos";
+            if ($usuario->login()) {
+                $_SESSION['usuario_id'] = $usuario->id;
+                $_SESSION['usuario_nombre'] = $usuario->nombre;
+                $_SESSION['usuario_email'] = $usuario->email;
+
+                header("Location: index.php");
+                exit();
+            } else {
+                $error = "Email o contraseña incorrectos";
+            }
+        } catch (Throwable $exception) {
+            error_log(sprintf(
+                "Login error: %s in %s:%d\n%s",
+                $exception->getMessage(),
+                $exception->getFile(),
+                $exception->getLine(),
+                $exception->getTraceAsString()
+            ));
+            $error = "No se pudo iniciar sesión. Inténtalo de nuevo más tarde.";
         }
     }
 }

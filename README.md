@@ -69,6 +69,8 @@ task-manager/
 
 Configura `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` y `DB_PORT` en el entorno de ejecución (`DB_PORT` usa `5432` por defecto). La base de datos PostgreSQL debe existir antes de abrir `setup.php`, que crea las tablas e índices necesarios.
 
+La imagen Docker instala y comprueba la extensión `pdo_pgsql` requerida para conectar con PostgreSQL. Los errores PHP no se muestran a los usuarios en producción: se escriben en la salida de error del contenedor, disponible en **Render → Logs**. Si el driver no aparece, revisa el resultado del build y vuelve a desplegar la imagen después de cualquier cambio al `Dockerfile`.
+
 ## 🔒 Seguridad Implementada
 
 - ✅ **Prepared Statements** — previene SQL Injection en todas las queries
@@ -78,7 +80,7 @@ Configura `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` y `DB_PORT` en el entorno d
 - ✅ **htmlspecialchars()** — previene XSS en outputs PHP
 - ✅ **Validación de datos** — título, prioridad, ID en backend
 - ✅ **Códigos HTTP apropiados** — 200, 201, 400, 401, 404, 500
-- ✅ **Try-Catch** — manejo de errores sin exponer información sensible
+- ✅ **Errores de autenticación** — mensajes genéricos para usuarios y detalles técnicos en los logs de producción
 
 ## 🎯 Lo que Demuestra este Proyecto
 
