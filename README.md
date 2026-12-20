@@ -1,10 +1,10 @@
 # 📋 Task Manager - Gestor de Tareas
 
-Aplicación fullstack de gestión de tareas con autenticación de usuarios, permisos por usuario y CRUD completo. Frontend en HTML, CSS y JavaScript; backend en PHP con MySQL. Desplegada en producción en **Render** con Docker.
+Aplicación fullstack de gestión de tareas con autenticación de usuarios, permisos por usuario y CRUD completo. Frontend en HTML, CSS y JavaScript; backend en PHP con PostgreSQL. Desplegada en producción en **Render** con Docker.
 
 ## 🚀 Proceso de Desarrollo
 
-Este proyecto fue desarrollado en un entorno local usando **XAMPP** (htdocs), lo que permitió un desarrollo ágil e iterativo con pruebas constantes en un servidor Apache local. Una vez completada la funcionalidad y validada la aplicación, el código fue migrado a un repositorio de GitHub y desplegado en **Render** mediante Docker, con base de datos MySQL en **Aiven**.
+Este proyecto fue desarrollado en un entorno local usando **XAMPP** (htdocs), lo que permitió un desarrollo ágil e iterativo con pruebas constantes en un servidor Apache local. Una vez completada la funcionalidad y validada la aplicación, el código fue migrado a un repositorio de GitHub y desplegado en **Render** mediante Docker, con base de datos PostgreSQL en **Aiven**.
 
 **Nota sobre el historial de commits:** El historial de Git refleja principalmente la migración y preparación para producción, ya que el desarrollo principal se realizó en el entorno local de XAMPP. Esta es una práctica habitual cuando se trabaja con herramientas de desarrollo local antes de establecer el repositorio para deployment.
 
@@ -35,8 +35,8 @@ Este proyecto fue desarrollado en un entorno local usando **XAMPP** (htdocs), lo
 - Sin dependencias externas
 
 ### Backend
-- PHP 7.4+ con PDO
-- MySQL 5.7+ / MariaDB
+- PHP 8.2+ con PDO PostgreSQL
+- PostgreSQL
 - API RESTful (un endpoint, múltiples métodos HTTP)
 - Sesiones PHP para autenticación
 
@@ -67,6 +67,8 @@ task-manager/
     └── auth.css             # Estilos de login/registro
 ```
 
+Configura `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` y `DB_PORT` en el entorno de ejecución (`DB_PORT` usa `5432` por defecto). La base de datos PostgreSQL debe existir antes de abrir `setup.php`, que crea las tablas e índices necesarios.
+
 ## 🔒 Seguridad Implementada
 
 - ✅ **Prepared Statements** — previene SQL Injection en todas las queries
@@ -89,7 +91,7 @@ task-manager/
 - ✅ **PHP Moderno** — PDO, sesiones, OOP, manejo de JSON
 - ✅ **Base de Datos** — diseño de tablas, relaciones, índices
 - ✅ **Containerización con Docker** — imagen PHP + Apache, entrypoint personalizado
-- ✅ **Despliegue en producción** — Render + base de datos MySQL en Aiven
+- ✅ **Despliegue en producción** — Render + base de datos PostgreSQL en Aiven
 
 ---
 

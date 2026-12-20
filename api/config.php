@@ -24,19 +24,19 @@ if (file_exists($envFile)) {
 }
 
 define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-define('DB_NAME', getenv('DB_NAME') ?: 'task_manager');
-define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_NAME', getenv('DB_NAME') ?: 'defaultdb');
+define('DB_USER', getenv('DB_USER') ?: 'avnadmin');
 define('DB_PASS', getenv('DB_PASS') ?: '');
-define('DB_PORT', getenv('DB_PORT') ?: '3306');
+define('DB_PORT', getenv('DB_PORT') ?: '5432');
 
 function conectarDB()
 {
     try {
-        $dsn = "mysql:host=" . DB_HOST;
+        $dsn = "pgsql:host=" . DB_HOST;
         if (DB_PORT) {
             $dsn .= ";port=" . DB_PORT;
         }
-        $dsn .= ";dbname=" . DB_NAME . ";charset=utf8mb4";
+        $dsn .= ";dbname=" . DB_NAME . ";sslmode=require";
 
         $conexion = new PDO($dsn, DB_USER, DB_PASS);
         $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

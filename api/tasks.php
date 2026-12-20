@@ -131,7 +131,8 @@ function crearTarea($conn, $usuario_id)
     try {
         // Preparar consulta SQL con placeholders
         $sql = "INSERT INTO tasks (usuario_id, title, description, priority, due_date)
-                VALUES (:usuario_id, :title, :description, :priority, :due_date)";
+                VALUES (:usuario_id, :title, :description, :priority, :due_date)
+                RETURNING id";
 
         $stmt = $conn->prepare($sql);
 
@@ -145,7 +146,7 @@ function crearTarea($conn, $usuario_id)
         ]);
 
         // Obtener el ID de la tarea recién creada
-        $ultimoId = $conn->lastInsertId();
+        $ultimoId = $stmt->fetchColumn();
 
         http_response_code(201);
         echo json_encode([
